@@ -35,7 +35,10 @@
           0
         ],
         "id": "c5f0341a-6a0b-490b-a8e4-864dacc1763b",
-        "name": "RSS Read"
+        "name": "RSS Read",
+        "retryOnFail": true,
+        "maxTries": 5,
+        "waitBetweenTries": 5000
       },
       {
         "parameters": {
