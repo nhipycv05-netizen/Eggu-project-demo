@@ -67,10 +67,13 @@ export async function POST() {
           if (imgRes.ok) {
             const arrayBuffer = await imgRes.arrayBuffer();
             const buffer = Buffer.from(arrayBuffer);
-            await supabase.storage.from('news').upload(`tiktok-${videoId}.jpg`, buffer, {
+            const { error: uploadErr } = await supabase.storage.from('news').upload(`tiktok-${videoId}.jpg`, buffer, {
               contentType: imgRes.headers.get('content-type') || 'image/jpeg',
-              upsert: true
+              upsert: false
             });
+            if (uploadErr && !uploadErr.message?.includes('already exists')) {
+              thumbnailUrl = posterMatch[1];
+            }
           }
         } catch (storageErr) {
           console.error(`Không thể lưu ảnh Storage cho video ${videoId}:`, storageErr);
