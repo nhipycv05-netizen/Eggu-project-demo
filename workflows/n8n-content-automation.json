@@ -25,7 +25,7 @@
       },
       {
         "parameters": {
-          "url": "https://rsshub.rss.tips/tiktok/user/@eggu_sandwich",
+          "url": "=https://rsshub.rss.tips/tiktok/user/@eggu_sandwich?t={{ Date.now() }}",
           "options": {}
         },
         "type": "n8n-nodes-base.rssFeedRead",

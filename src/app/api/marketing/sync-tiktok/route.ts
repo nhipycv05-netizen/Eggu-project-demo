@@ -5,8 +5,8 @@ export async function POST() {
   try {
     const supabase = createServiceRoleClient();
 
-    // 1. Fetch RSS feed from TikTok
-    const res = await fetch('https://rsshub.rss.tips/tiktok/user/@eggu_sandwich', {
+    // 1. Fetch RSS feed from TikTok (bypass RSSHub 60-min cache with timestamp)
+    const res = await fetch(`https://rsshub.rss.tips/tiktok/user/@eggu_sandwich?t=${Date.now()}`, {
       headers: { 'User-Agent': 'Mozilla/5.0' },
       cache: 'no-store',
     });
