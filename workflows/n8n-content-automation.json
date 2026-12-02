@@ -25,7 +25,7 @@
       },
       {
         "parameters": {
-          "url": "https://rsshub.rss.tips/tiktok/user/@eggu_sandwich",
+          "url": "=https://rsshub.ktachibana.party/tiktok/user/@eggu_sandwich?t={{ Date.now() }}",
           "options": {}
         },
         "type": "n8n-nodes-base.rssFeedRead",
@@ -35,7 +35,10 @@
           0
         ],
         "id": "c5f0341a-6a0b-490b-a8e4-864dacc1763b",
-        "name": "RSS Read"
+        "name": "RSS Read",
+        "retryOnFail": true,
+        "maxTries": 5,
+        "waitBetweenTries": 5000
       },
       {
         "parameters": {
@@ -50,7 +53,7 @@
           "messages": {
             "values": [
               {
-                "content": "=Bạn là biên tập viên website cho thương hiệu EGGU - Bánh mì sandwich trứng Hàn Quốc. Từ bài đăng TikTok sau:\n- Tiêu đề gốc: {{ $json.title }}\n- Link video: {{ $json.link }}\n\nHãy viết 1 bài viết tin tức hấp dẫn cho website. Trả về DUY NHẤT một chuỗi JSON hợp lệ (không giải thích thêm):\n{\n  \"title\": \"Tiêu đề tiếng Việt cuốn hút dưới 70 ký tự\",\n  \"title_en\": \"English title under 70 characters\",\n  \"slug\": \"duong-dan-bai-viet-khong-dau\",\n  \"summary\": \"Tóm tắt 1-2 câu tiếng Việt (khoảng 30-40 từ) cho thẻ bài viết\",\n  \"summary_en\": \"1-2 sentence English summary (about 30-40 words)\",\n  \"content\": \"Nội dung bài viết tiếng Việt khoảng 100-150 từ giới thiệu món ăn, trải nghiệm ẩm thực\",\n  \"content_en\": \"English article content about 100-150 words\"\n}",
+                "content": "=Bạn là biên tập viên website cho thương hiệu EGGU - Bánh mì sandwich trứng Hàn Quốc. Từ bài đăng TikTok sau:\n- Tiêu đề gốc: {{ $('Tải Ảnh Bìa (TikTok)').item.json.title }}\n- Link video: {{ $('Tải Ảnh Bìa (TikTok)').item.json.link }}\n\nHãy viết 1 bài viết tin tức hấp dẫn cho website. Trả về DUY NHẤT một chuỗi JSON hợp lệ (không giải thích thêm):\n{\n  \"title\": \"Tiêu đề tiếng Việt cuốn hút dưới 70 ký tự\",\n  \"title_en\": \"English title under 70 characters\",\n  \"slug\": \"duong-dan-bai-viet-khong-dau\",\n  \"summary\": \"Tóm tắt 1-2 câu tiếng Việt (khoảng 30-40 từ) cho thẻ bài viết\",\n  \"summary_en\": \"1-2 sentence English summary (about 30-40 words)\",\n  \"content\": \"Nội dung bài viết tiếng Việt khoảng 100-150 từ giới thiệu món ăn, trải nghiệm ẩm thực\",\n  \"content_en\": \"English article content about 100-150 words\"\n}",
                 "role": "user"
               }
             ]
@@ -97,7 +100,7 @@
       },
       {
         "parameters": {
-          "jsCode": "const serviceKey = 'sb_secret_b0IcObDVlfwIlKpClSJD_Q_bAAK8DxJ';\n\n// 1. LẤY GIÁ NIÊM YẾT CHUẨN TỪ WEBSITE\nlet products = [];\ntry {\n  const res = await fetch('https://bnblofcypxfydnptazrs.supabase.co/rest/v1/products?category_id=eq.1a111111-1111-1111-1111-111111111111&is_available=eq.true&select=name_vi,price', {\n    headers: { apikey: serviceKey, Authorization: 'Bearer ' + serviceKey }\n  });\n  products = await res.json();\n} catch (e) {}\n\nif (!products || !products.length) {\n  products = [\n    { name_vi: \"SANDWICH THỊT XÔNG KHÓI BƠ TỎI PHÔ MAI\", price: 55000 },\n    { name_vi: \"SANDWICH THỊT BÒ NƯỚNG TERIYAKI\", price: 70000 },\n    { name_vi: \"SANDWICH TRỨNG PHÔ MAI\", price: 40000 },\n    { name_vi: \"SANDWICH DĂM BÔNG PHÔ MAI MỸ\", price: 50000 },\n    { name_vi: \"SANDWICH GÀ NƯỚNG PESTO\", price: 60000 },\n    { name_vi: \"SANDWICH THỊT HỘP, PHÔ MAI & NORI\", price: 60000 },\n    { name_vi: \"SANDWICH THỊT XÔNG KHÓI NGÔ PHÔ MAI\", price: 50000 },\n    { name_vi: \"SANDWICH CÁ NGỪ PHÔ MAI\", price: 60000 },\n    { name_vi: \"SANDWICH NƯỚNG KIỂU PHÁP\", price: 55000 }\n  ];\n}\n\n// 2. KHO ẢNH THẬT 100% KÉO TỪ THREADS CHÍNH THỨC CỦA TIỆM (@hhnh_7410)\nconst realSocialPhotos = [\n  { dishName: \"SANDWICH THỊT HỘP, PHÔ MAI & NORI\", url: \"https://bnblofcypxfydnptazrs.supabase.co/storage/v1/object/public/promotions/real-customer-tray-streetwalk.jpg\" },\n  { dishName: \"SANDWICH THỊT XÔNG KHÓI BƠ TỎI PHÔ MAI\", url: \"https://bnblofcypxfydnptazrs.supabase.co/storage/v1/object/public/promotions/threads-real-1.jpg\" },\n  { dishName: \"SANDWICH THỊT BÒ NƯỚNG TERIYAKI\", url: \"https://bnblofcypxfydnptazrs.supabase.co/storage/v1/object/public/promotions/threads-real-3.jpg\" },\n  { dishName: \"SANDWICH DĂM BÔNG PHÔ MAI MỸ\", url: \"https://bnblofcypxfydnptazrs.supabase.co/storage/v1/object/public/promotions/threads-real-4.jpg\" },\n  { dishName: \"SANDWICH TRỨNG PHÔ MAI\", url: \"https://bnblofcypxfydnptazrs.supabase.co/storage/v1/object/public/promotions/threads-real-7.jpg\" },\n  { dishName: \"SANDWICH CÁ NGỪ PHÔ MAI\", url: \"https://bnblofcypxfydnptazrs.supabase.co/storage/v1/object/public/promotions/threads-real-8.jpg\" },\n  { dishName: \"SANDWICH GÀ NƯỚNG PESTO\", url: \"https://bnblofcypxfydnptazrs.supabase.co/storage/v1/object/public/promotions/threads-real-12.jpg\" },\n  { dishName: \"SANDWICH THỊT XÔNG KHÓI NGÔ PHÔ MAI\", url: \"https://bnblofcypxfydnptazrs.supabase.co/storage/v1/object/public/promotions/threads-real-13.jpg\" },\n  { dishName: \"SANDWICH NƯỚNG KIỂU PHÁP\", url: \"https://bnblofcypxfydnptazrs.supabase.co/storage/v1/object/public/promotions/threads-real-5.jpg\" }\n];\n\n// Chọn 1 món chính trong ngày\nconst primaryIndex = Math.floor(Math.random() * realSocialPhotos.length);\nconst primaryPhoto = realSocialPhotos[primaryIndex];\nconst matchedProduct = products.find(p => p.name_vi === primaryPhoto.dishName) || products[0];\n\n// Chọn thêm 4 ảnh thật từ kho Threads để tạo album 5 tấm\nconst otherPhotos = realSocialPhotos.filter((_, idx) => idx !== primaryIndex);\nconst shuffledOthers = otherPhotos.sort(() => 0.5 - Math.random());\nconst selectedPhotosList = [primaryPhoto.url, ...shuffledOthers.slice(0, 4).map(p => p.url)];\n\nconst today = new Date();\nconst dayOfWeek = today.getDay();\n\nlet angle = \"\";\nlet suggestedTheme = \"\";\nif (dayOfWeek === 1 || dayOfWeek === 3) {\n  angle = \"Đồng hành công sở (Bữa sáng vội vã, ăn sạch tay không dính mỡ, no lâu, gom đơn cùng đồng nghiệp)\";\n  suggestedTheme = \"morning_commute\";\n} else if (dayOfWeek === 2 || dayOfWeek === 4) {\n  angle = \"Cứu đói xế chiều 14h - 16h (Thèm phô mai kéo sợi ngập tràn, tiếp năng lượng giờ làm việc uể oải)\";\n  suggestedTheme = \"street_bold\";\n} else if (dayOfWeek === 5) {\n  angle = \"Nạp năng lượng cuối tuần (Tự thưởng cho bản thân bữa ăn nóng hổi chất lượng chuẩn vị Seoul)\";\n  suggestedTheme = \"seoul_cafe\";\n} else {\n  angle = \"Dạo phố cổ Hồ Gươm (Bánh nướng nóng hổi cầm tay dạo quanh phố 54 Nguyễn Hữu Huân)\";\n  suggestedTheme = \"hanoi_vintage\";\n}\n\nconst formattedPrice = Number(matchedProduct.price).toLocaleString('vi-VN') + 'đ';\n\nreturn [\n  {\n    json: {\n      dishName: matchedProduct.name_vi,\n      dishPrice: formattedPrice,\n      dishPriceRaw: matchedProduct.price,\n      photoUrl: primaryPhoto.url,\n      realPhotos: selectedPhotosList,\n      realPhotosJson: JSON.stringify(selectedPhotosList),\n      socialSource: \"Threads\",\n      sourceHandle: \"@hhnh_7410\",\n      photoTag: \"Threads (@hhnh_7410)\",\n      targetAngle: angle,\n      suggestedTheme: suggestedTheme,\n      date: today.toLocaleDateString(\"vi-VN\"),\n      storeAddress: \"54 Nguyễn Hữu Huân, Hoàn Kiếm, Hà Nội\",\n      website: \"https://eggusandwich.id.vn/\",\n      tiktok: \"https://www.tiktok.com/@eggu_sandwich?_r=1&_t=ZS-9AH0avwHF7l\",\n      hotline: \"0356 779 899\",\n      hours: \"07:00 – 21:00\"\n    }\n  }\n];"
+          "jsCode": "const serviceKey = 'sb_publishable_3htZtlySK0R61iVBgZfL9A_rjj0jeAz';\n\n// 1. LẤY GIÁ NIÊM YẾT CHUẨN TỪ WEBSITE\nlet products = [];\ntry {\n  const res = await fetch('https://bnblofcypxfydnptazrs.supabase.co/rest/v1/products?category_id=eq.1a111111-1111-1111-1111-111111111111&is_available=eq.true&select=name_vi,price', {\n    headers: { apikey: serviceKey, Authorization: 'Bearer ' + serviceKey }\n  });\n  products = await res.json();\n} catch (e) {}\n\nif (!products || !products.length) {\n  products = [\n    { name_vi: \"SANDWICH THỊT XÔNG KHÓI BƠ TỎI PHÔ MAI\", price: 55000 },\n    { name_vi: \"SANDWICH THỊT BÒ NƯỚNG TERIYAKI\", price: 70000 },\n    { name_vi: \"SANDWICH TRỨNG PHÔ MAI\", price: 40000 },\n    { name_vi: \"SANDWICH DĂM BÔNG PHÔ MAI MỸ\", price: 50000 },\n    { name_vi: \"SANDWICH GÀ NƯỚNG PESTO\", price: 60000 },\n    { name_vi: \"SANDWICH THỊT HỘP, PHÔ MAI & NORI\", price: 60000 },\n    { name_vi: \"SANDWICH THỊT XÔNG KHÓI NGÔ PHÔ MAI\", price: 50000 },\n    { name_vi: \"SANDWICH CÁ NGỪ PHÔ MAI\", price: 60000 },\n    { name_vi: \"SANDWICH NƯỚNG KIỂU PHÁP\", price: 55000 }\n  ];\n}\n\n// 2. KHO ẢNH THẬT 100% KÉO TỪ THREADS CHÍNH THỨC CỦA TIỆM (@hhnh_7410)\nconst realSocialPhotos = [\n  { dishName: \"SANDWICH THỊT HỘP, PHÔ MAI & NORI\", url: \"https://bnblofcypxfydnptazrs.supabase.co/storage/v1/object/public/promotions/real-customer-tray-streetwalk.jpg\" },\n  { dishName: \"SANDWICH THỊT XÔNG KHÓI BƠ TỎI PHÔ MAI\", url: \"https://bnblofcypxfydnptazrs.supabase.co/storage/v1/object/public/promotions/threads-real-1.jpg\" },\n  { dishName: \"SANDWICH THỊT BÒ NƯỚNG TERIYAKI\", url: \"https://bnblofcypxfydnptazrs.supabase.co/storage/v1/object/public/promotions/threads-real-3.jpg\" },\n  { dishName: \"SANDWICH DĂM BÔNG PHÔ MAI MỸ\", url: \"https://bnblofcypxfydnptazrs.supabase.co/storage/v1/object/public/promotions/threads-real-4.jpg\" },\n  { dishName: \"SANDWICH TRỨNG PHÔ MAI\", url: \"https://bnblofcypxfydnptazrs.supabase.co/storage/v1/object/public/promotions/threads-real-7.jpg\" },\n  { dishName: \"SANDWICH CÁ NGỪ PHÔ MAI\", url: \"https://bnblofcypxfydnptazrs.supabase.co/storage/v1/object/public/promotions/threads-real-8.jpg\" },\n  { dishName: \"SANDWICH GÀ NƯỚNG PESTO\", url: \"https://bnblofcypxfydnptazrs.supabase.co/storage/v1/object/public/promotions/threads-real-12.jpg\" },\n  { dishName: \"SANDWICH THỊT XÔNG KHÓI NGÔ PHÔ MAI\", url: \"https://bnblofcypxfydnptazrs.supabase.co/storage/v1/object/public/promotions/threads-real-13.jpg\" },\n  { dishName: \"SANDWICH NƯỚNG KIỂU PHÁP\", url: \"https://bnblofcypxfydnptazrs.supabase.co/storage/v1/object/public/promotions/threads-real-5.jpg\" }\n];\n\n// Chọn 1 món chính trong ngày\nconst primaryIndex = Math.floor(Math.random() * realSocialPhotos.length);\nconst primaryPhoto = realSocialPhotos[primaryIndex];\nconst matchedProduct = products.find(p => p.name_vi === primaryPhoto.dishName) || products[0];\n\n// Chọn thêm 4 ảnh thật từ kho Threads để tạo album 5 tấm\nconst otherPhotos = realSocialPhotos.filter((_, idx) => idx !== primaryIndex);\nconst shuffledOthers = otherPhotos.sort(() => 0.5 - Math.random());\nconst selectedPhotosList = [primaryPhoto.url, ...shuffledOthers.slice(0, 4).map(p => p.url)];\n\nconst today = new Date();\nconst dayOfWeek = today.getDay();\n\nlet angle = \"\";\nlet suggestedTheme = \"\";\nif (dayOfWeek === 1 || dayOfWeek === 3) {\n  angle = \"Đồng hành công sở (Bữa sáng vội vã, ăn sạch tay không dính mỡ, no lâu, gom đơn cùng đồng nghiệp)\";\n  suggestedTheme = \"morning_commute\";\n} else if (dayOfWeek === 2 || dayOfWeek === 4) {\n  angle = \"Cứu đói xế chiều 14h - 16h (Thèm phô mai kéo sợi ngập tràn, tiếp năng lượng giờ làm việc uể oải)\";\n  suggestedTheme = \"street_bold\";\n} else if (dayOfWeek === 5) {\n  angle = \"Nạp năng lượng cuối tuần (Tự thưởng cho bản thân bữa ăn nóng hổi chất lượng chuẩn vị Seoul)\";\n  suggestedTheme = \"seoul_cafe\";\n} else {\n  angle = \"Dạo phố cổ Hồ Gươm (Bánh nướng nóng hổi cầm tay dạo quanh phố 54 Nguyễn Hữu Huân)\";\n  suggestedTheme = \"hanoi_vintage\";\n}\n\nconst formattedPrice = Number(matchedProduct.price).toLocaleString('vi-VN') + 'đ';\n\nreturn [\n  {\n    json: {\n      dishName: matchedProduct.name_vi,\n      dishPrice: formattedPrice,\n      dishPriceRaw: matchedProduct.price,\n      photoUrl: primaryPhoto.url,\n      realPhotos: selectedPhotosList,\n      realPhotosJson: JSON.stringify(selectedPhotosList),\n      socialSource: \"Threads\",\n      sourceHandle: \"@hhnh_7410\",\n      photoTag: \"Threads (@hhnh_7410)\",\n      targetAngle: angle,\n      suggestedTheme: suggestedTheme,\n      date: today.toLocaleDateString(\"vi-VN\"),\n      storeAddress: \"54 Nguyễn Hữu Huân, Hoàn Kiếm, Hà Nội\",\n      website: \"https://eggusandwich.id.vn/\",\n      tiktok: \"https://www.tiktok.com/@eggu_sandwich?_r=1&_t=ZS-9AH0avwHF7l\",\n      hotline: \"0356 779 899\",\n      hours: \"07:00 – 21:00\"\n    }\n  }\n];"
         },
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
@@ -206,11 +209,11 @@
             "parameters": [
               {
                 "name": "apikey",
-                "value": "sb_secret_b0IcObDVlfwIlKpClSJD_Q_bAAK8DxJ"
+                "value": "sb_publishable_3htZtlySK0R61iVBgZfL9A_rjj0jeAz"
               },
               {
                 "name": "Authorization",
-                "value": "Bearer sb_secret_b0IcObDVlfwIlKpClSJD_Q_bAAK8DxJ"
+                "value": "Bearer sb_publishable_3htZtlySK0R61iVBgZfL9A_rjj0jeAz"
               },
               {
                 "name": "Content-Type",
@@ -282,11 +285,11 @@
             "parameters": [
               {
                 "name": "apikey",
-                "value": "sb_secret_b0IcObDVlfwIlKpClSJD_Q_bAAK8DxJ"
+                "value": "sb_publishable_3htZtlySK0R61iVBgZfL9A_rjj0jeAz"
               },
               {
                 "name": "Authorization",
-                "value": "Bearer sb_secret_b0IcObDVlfwIlKpClSJD_Q_bAAK8DxJ"
+                "value": "Bearer sb_publishable_3htZtlySK0R61iVBgZfL9A_rjj0jeAz"
               },
               {
                 "name": "Content-Type",
@@ -300,7 +303,7 @@
           },
           "sendBody": true,
           "specifyBody": "json",
-          "jsonBody": "={{ (() => {\n  const raw = ($json.text || '').replace(/```json/gi, '').replace(/```/g, '').trim();\n  let p = {};\n  try { p = JSON.parse(raw); } catch(e) { p = { title: $node[\"Lưu Ảnh Bìa Vào Supabase Storage\"].json.title, content: $node[\"Lưu Ảnh Bìa Vào Supabase Storage\"].json.title }; }\n  const link = $node[\"Lưu Ảnh Bìa Vào Supabase Storage\"].json.link || 'https://www.tiktok.com/@eggu_sandwich';\n  const videoId = $node[\"Lưu Ảnh Bìa Vào Supabase Storage\"].json.videoId || link.match(/video\\/(\\d+)/)?.[1] || Math.abs(link.split('').reduce((a,b)=>{a=((a<<5)-a)+b.charCodeAt(0);return a&a},0));\n  const thumb = $node[\"Lưu Ảnh Bìa Vào Supabase Storage\"].json.storageThumbnailUrl || ('https://bnblofcypxfydnptazrs.supabase.co/storage/v1/object/public/news/tiktok-' + videoId + '.jpg');\n  return JSON.stringify({\n    title_vi: p.title || $node[\"Lưu Ảnh Bìa Vào Supabase Storage\"].json.title,\n    title_en: p.title_en || 'EGGU TikTok: ' + (p.title || 'New video'),\n    slug: 'tiktok-video-' + videoId,\n    summary_vi: p.summary || (p.content ? p.content.substring(0, 140) : $node[\"Lưu Ảnh Bìa Vào Supabase Storage\"].json.title),\n    summary_en: p.summary_en || 'Discover the latest TikTok video from EGGU!',\n    content_vi: `<p>${p.content || p.title}</p>\\n<p>👉 <strong>Xem video gốc trên TikTok:</strong> <a href=\"${link}\" target=\"_blank\">${link}</a></p>`,\n    content_en: `<p>${p.content_en || p.content || p.title}</p>\\n<p>👉 <strong>Watch original on TikTok:</strong> <a href=\"${link}\" target=\"_blank\">${link}</a></p>`,\n    thumbnail_url: thumb,\n    status: 'PUBLISHED',\n    published_at: $now.toISO()\n  });\n})() }}"
+          "jsonBody": "={{ (() => {\n  const meta = $('Tải Ảnh Bìa (TikTok)').item.json || {};\n  const saveOut = $('Lưu Ảnh Bìa Vào Supabase Storage').item.json || {};\n  const raw = ($json.text || '').replace(/```json/gi, '').replace(/```/g, '').trim();\n  let p = {};\n  try { p = JSON.parse(raw); } catch(e) { p = { title: meta.title, content: meta.title }; }\n  const link = meta.link || 'https://www.tiktok.com/@eggu_sandwich';\n  const videoId = meta.videoId || link.match(/video\\/(\\d+)/)?.[1] || Math.abs(link.split('').reduce((a,b)=>{a=((a<<5)-a)+b.charCodeAt(0);return a&a},0));\n  const saveErr = JSON.stringify(saveOut.error || saveOut.message || '');\n  const storageOk = Boolean(saveOut.Key) || saveErr.includes('already exists') || saveErr.includes('Duplicate') || saveErr.includes('409');\n  const thumb = storageOk ? meta.storageThumbnailUrl : (meta.posterUrl || meta.storageThumbnailUrl);\n  return JSON.stringify({\n    title_vi: p.title || meta.title,\n    title_en: p.title_en || 'EGGU TikTok: ' + (p.title || 'New video'),\n    slug: 'tiktok-video-' + videoId,\n    summary_vi: p.summary || (p.content ? p.content.substring(0, 140) : meta.title),\n    summary_en: p.summary_en || 'Discover the latest TikTok video from EGGU!',\n    content_vi: `<p>${p.content || p.title}</p>\\n<p>👉 <strong>Xem video gốc trên TikTok:</strong> <a href=\"${link}\" target=\"_blank\">${link}</a></p>`,\n    content_en: `<p>${p.content_en || p.content || p.title}</p>\\n<p>👉 <strong>Watch original on TikTok:</strong> <a href=\"${link}\" target=\"_blank\">${link}</a></p>`,\n    thumbnail_url: thumb,\n    status: 'PUBLISHED',\n    published_at: $now.toISO()\n  });\n})() }}"
         },
         "name": "Lưu Tin Tức (Supabase)",
         "type": "n8n-nodes-base.httpRequest",
@@ -312,12 +315,12 @@
       },
       {
         "parameters": {
-          "jsCode": "// 1. TRÍCH XUẤT VÀ TẢI ẢNH BÌA GỐC TỪ TIKTOK\nconst items = $input.all();\nconst results = [];\n\nfor (const item of items) {\n  const json = item.json;\n  const link = json.link || '';\n  const videoId = link.match(/video\\/(\\d+)/)?.[1] || json.guid || String(Date.now());\n  const desc = json.description || json.content || '';\n\n  // Giải mã HTML entities để lấy đúng link poster ảnh gốc\n  const unescapedDesc = desc\n    .replace(/&quot;/g, '\"')\n    .replace(/&apos;/g, \"'\")\n    .replace(/&amp;/g, '&')\n    .replace(/&lt;/g, '<')\n    .replace(/&gt;/g, '>');\n\n  const m = unescapedDesc.match(/poster=\"([^\"]+)\"/i) || unescapedDesc.match(/src=\"([^\"]+)\"/i);\n  const posterUrl = m ? m[1] : '';\n\n  let imageBase64 = null;\n  let contentType = 'image/jpeg';\n\n  if (posterUrl) {\n    try {\n      // Tải trực tiếp ảnh gốc chất lượng cao từ TikTok CDN\n      const res = await fetch(posterUrl, {\n        headers: {\n          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',\n          'Referer': 'https://www.tiktok.com/'\n        }\n      });\n      if (res.ok) {\n        const ab = await res.arrayBuffer();\n        imageBase64 = Buffer.from(ab).toString('base64');\n        contentType = res.headers.get('content-type') || 'image/jpeg';\n      }\n    } catch (e) {}\n  }\n\n  results.push({\n    json: {\n      ...json,\n      videoId,\n      posterUrl,\n      imageBase64,\n      contentType\n    }\n  });\n}\n\nreturn results;"
+          "jsCode": "// 1. TRÍCH XUẤT LINK ẢNH BÌA GỐC TỪ TIKTOK (Không gọi mạng trong sandbox Code)\nconst supabaseUrl = 'https://bnblofcypxfydnptazrs.supabase.co';\nconst items = $input.all();\nconst results = [];\n\nfor (const item of items) {\n  const json = item.json;\n  const link = json.link || '';\n  const videoId = link.match(/video\\/(\\d+)/)?.[1] || json.guid || String(Date.now());\n  const desc = json.description || json.content || '';\n\n  const unescapedDesc = desc\n    .replace(/&quot;/g, '\"')\n    .replace(/&apos;/g, \"'\")\n    .replace(/&amp;/g, '&')\n    .replace(/&lt;/g, '<')\n    .replace(/&gt;/g, '>');\n\n  const m = unescapedDesc.match(/poster=\"([^\"]+)\"/i) || unescapedDesc.match(/src=\"([^\"]+)\"/i);\n  const posterUrl = m ? m[1].replace(/&amp;/g, '&') : '';\n  const storageThumbnailUrl = `${supabaseUrl}/storage/v1/object/public/news/tiktok-${videoId}.jpg`;\n\n  results.push({\n    json: {\n      ...json,\n      videoId,\n      posterUrl,\n      storageThumbnailUrl\n    }\n  });\n}\n\nreturn results;"
         },
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
         "position": [
-          -60,
+          -100,
           0
         ],
         "id": "t001-download-cover",
@@ -325,16 +328,71 @@
       },
       {
         "parameters": {
-          "jsCode": "// 2. LƯU ẢNH BÌA VÀO SUPABASE STORAGE (BUCKET 'news')\nconst serviceKey = 'sb_secret_b0IcObDVlfwIlKpClSJD_Q_bAAK8DxJ';\nconst supabaseUrl = 'https://bnblofcypxfydnptazrs.supabase.co';\n\nconst items = $input.all();\nconst results = [];\n\nfor (const item of items) {\n  const json = item.json;\n  const videoId = json.videoId;\n  const imageBase64 = json.imageBase64;\n  const contentType = json.contentType || 'image/jpeg';\n\n  // Đường link công khai vĩnh viễn trên Supabase\n  const publicStorageUrl = `${supabaseUrl}/storage/v1/object/public/news/tiktok-${videoId}.jpg`;\n\n  if (imageBase64) {\n    try {\n      const buffer = Buffer.from(imageBase64, 'base64');\n      await fetch(`${supabaseUrl}/storage/v1/object/news/tiktok-${videoId}.jpg`, {\n        method: 'POST',\n        headers: {\n          apikey: serviceKey,\n          Authorization: 'Bearer ' + serviceKey,\n          'Content-Type': contentType,\n          'x-upsert': 'true'\n        },\n        body: buffer\n      });\n    } catch (e) {}\n  }\n\n  // Dọn dẹp base64 để payload truyền đi nhẹ nhàng\n  const { imageBase64: _, ...cleanJson } = json;\n  results.push({\n    json: {\n      ...cleanJson,\n      storageThumbnailUrl: publicStorageUrl\n    }\n  });\n}\n\nreturn results;"
+          "method": "GET",
+          "url": "={{ $json.posterUrl }}",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "User-Agent",
+                "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+              },
+              {
+                "name": "Referer",
+                "value": "https://www.tiktok.com/"
+              }
+            ]
+          },
+          "options": {
+            "response": {
+              "response": {
+                "responseFormat": "file",
+                "outputPropertyName": "data"
+              }
+            }
+          }
         },
-        "type": "n8n-nodes-base.code",
-        "typeVersion": 2,
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
         "position": [
-          180,
+          80,
+          0
+        ],
+        "id": "t001b-fetch-cover-binary",
+        "name": "HTTP - Tải File Ảnh TikTok",
+        "onError": "continueRegularOutput"
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "=https://bnblofcypxfydnptazrs.supabase.co/storage/v1/object/news/tiktok-{{ $('Tải Ảnh Bìa (TikTok)').item.json.videoId }}.jpg",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "apikey",
+                "value": "sb_publishable_3htZtlySK0R61iVBgZfL9A_rjj0jeAz"
+              },
+              {
+                "name": "Authorization",
+                "value": "Bearer sb_publishable_3htZtlySK0R61iVBgZfL9A_rjj0jeAz"
+              }
+            ]
+          },
+          "sendBody": true,
+          "contentType": "binaryData",
+          "inputDataFieldName": "data",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          260,
           0
         ],
         "id": "t002-save-cover-supabase",
-        "name": "Lưu Ảnh Bìa Vào Supabase Storage"
+        "name": "Lưu Ảnh Bìa Vào Supabase Storage",
+        "onError": "continueRegularOutput"
       }
     ],
     "connections": {
@@ -435,6 +493,17 @@
         "main": [
           [
             {
+              "node": "HTTP - Tải File Ảnh TikTok",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "HTTP - Tải File Ảnh TikTok": {
+        "main": [
+          [
+            {
               "node": "Lưu Ảnh Bìa Vào Supabase Storage",
               "type": "main",
               "index": 0
@@ -456,7 +525,8 @@
     },
     "settings": {
       "executionOrder": "v1",
-      "binaryMode": "separate"
+      "binaryMode": "separate",
+      "timezone": "Asia/Ho_Chi_Minh"
     }
   }
 ]

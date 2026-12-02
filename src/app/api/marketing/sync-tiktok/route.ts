@@ -5,17 +5,36 @@ export async function POST() {
   try {
     const supabase = createServiceRoleClient();
 
-    // 1. Fetch RSS feed from TikTok
-    const res = await fetch('https://rsshub.rss.tips/tiktok/user/@eggu_sandwich', {
-      headers: { 'User-Agent': 'Mozilla/5.0' },
-      cache: 'no-store',
-    });
+    // 1. Fetch RSS feed from TikTok (prioritize low-cache mirror with fallback)
+    const rssMirrors = [
+      `https://rsshub.ktachibana.party/tiktok/user/@eggu_sandwich?t=${Date.now()}`,
+      `https://rsshub.rss.tips/tiktok/user/@eggu_sandwich?t=${Date.now()}`,
+    ];
 
-    if (!res.ok) {
-      return NextResponse.json({ error: `Không thể đọc feed TikTok: HTTP ${res.status}` }, { status: 502 });
+    let text = '';
+    let lastStatus = 502;
+    for (const mirrorUrl of rssMirrors) {
+      try {
+        const res = await fetch(mirrorUrl, {
+          headers: { 'User-Agent': 'Mozilla/5.0' },
+          cache: 'no-store',
+        });
+        lastStatus = res.status;
+        if (res.ok) {
+          const body = await res.text();
+          if (body.includes('<item>')) {
+            text = body;
+            break;
+          }
+        }
+      } catch {
+        // try next mirror
+      }
     }
 
-    const text = await res.text();
+    if (!text) {
+      return NextResponse.json({ error: `Không thể đọc feed TikTok: HTTP ${lastStatus}` }, { status: 502 });
+    }
     const items = text.match(/<item>[\s\S]*?<\/item>/g) || [];
 
     let insertedCount = 0;
@@ -67,10 +86,13 @@ export async function POST() {
           if (imgRes.ok) {
             const arrayBuffer = await imgRes.arrayBuffer();
             const buffer = Buffer.from(arrayBuffer);
-            await supabase.storage.from('news').upload(`tiktok-${videoId}.jpg`, buffer, {
+            const { error: uploadErr } = await supabase.storage.from('news').upload(`tiktok-${videoId}.jpg`, buffer, {
               contentType: imgRes.headers.get('content-type') || 'image/jpeg',
-              upsert: true
+              upsert: false
             });
+            if (uploadErr && !uploadErr.message?.includes('already exists')) {
+              thumbnailUrl = posterMatch[1];
+            }
           }
         } catch (storageErr) {
           console.error(`Không thể lưu ảnh Storage cho video ${videoId}:`, storageErr);
