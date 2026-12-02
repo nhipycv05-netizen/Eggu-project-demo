@@ -6,7 +6,11 @@ import type { Promotion } from '@/types/promotion';
 import { z } from 'zod';
 import { formatPrice } from '@/lib/utils';
 import { after } from 'next/server';
+import { cookies } from 'next/headers';
+import { randomUUID } from 'node:crypto';
 import { notifyNewOrder } from './orderNotifications';
+
+const RECENT_ORDER_COOKIE = 'eggu_recent_order';
 
 // Order validation schema
 const checkoutFormSchema = z.object({
@@ -312,37 +316,62 @@ export async function createOrder(
     }
 
     const nextSeq = String((count || 0) + 1).padStart(4, '0');
-    const orderNumber = `${datePrefix}${nextSeq}`;
+    let orderNumber = `${datePrefix}${nextSeq}`;
 
-    // 7. Insert Order Header
-    const { data: insertedOrder, error: orderInsertError } = await supabase
-      .from('orders')
-      .insert({
-        order_number: orderNumber,
-        customer_name: validatedData.fullName,
-        phone: validatedData.phone,
-        email: validatedData.email || null,
-        address: validatedData.address,
-        note: finalNote,
-        subtotal,
-        delivery_fee: deliveryFee,
-        total,
-        payment_method: 'COD',
-        payment_status: 'UNPAID',
-        order_status: 'NEW',
-      })
-      .select()
-      .single();
+    // 7. Insert Order Header without .select() so anon RLS (INSERT-only) works when service role key is unavailable
+    const orderId = randomUUID();
+    const baseOrderPayload = {
+      id: orderId,
+      customer_name: validatedData.fullName,
+      phone: validatedData.phone,
+      email: validatedData.email || null,
+      address: validatedData.address,
+      note: finalNote,
+      subtotal,
+      delivery_fee: deliveryFee,
+      total,
+      payment_method: 'COD',
+      payment_status: 'UNPAID',
+      order_status: 'NEW',
+    };
 
-    if (orderInsertError || !insertedOrder) {
+    let orderInsertError: { code?: string; message?: string } | null = null;
+    for (let attempt = 0; attempt < 5; attempt++) {
+      if (attempt > 0) {
+        const randomSuffix = String(Math.floor(1000 + Math.random() * 9000));
+        const timeSuffix = String(Date.now()).slice(-4);
+        orderNumber = attempt === 1 ? `${datePrefix}${randomSuffix}` : `${datePrefix}${timeSuffix}${randomSuffix.slice(0, 2)}`;
+      }
+
+      const { error } = await supabase
+        .from('orders')
+        .insert({ ...baseOrderPayload, order_number: orderNumber });
+
+      orderInsertError = error;
+      if (!orderInsertError) {
+        break;
+      }
+      // Retry with a new order_number only on unique constraint violation (e.g. when anon count returns 0)
+      if (orderInsertError.code !== '23505') {
+        break;
+      }
+    }
+
+    if (orderInsertError) {
       console.error('Order insertion failed:', orderInsertError);
       return { success: false, error: 'Failed to create order record' };
     }
 
+    const insertedOrder = {
+      ...baseOrderPayload,
+      order_number: orderNumber,
+      created_at: new Date().toISOString(),
+    };
+
     // 8. Insert Order Items
     const itemsWithOrderId = orderItemsToInsert.map((item) => ({
       ...item,
-      order_id: insertedOrder.id,
+      order_id: orderId,
     }));
 
     const { error: itemsInsertError } = await supabase
@@ -351,8 +380,8 @@ export async function createOrder(
 
     if (itemsInsertError) {
       console.error('Order items insertion failed:', itemsInsertError);
-      // Clean up order header on item failure
-      await supabase.from('orders').delete().eq('id', insertedOrder.id);
+      // Clean up order header on item failure (works when service role client is active)
+      await supabase.from('orders').delete().eq('id', orderId);
       return { success: false, error: 'Failed to create order items' };
     }
 
@@ -382,7 +411,7 @@ export async function createOrder(
             } catch {}
           }
 
-          const updateData: Record<string, any> = { used_count: newUsedCount };
+          const updateData: Record<string, number | string> = { used_count: newUsedCount };
           if (updatedImageUrl !== promoRow.image_url) {
             updateData.image_url = updatedImageUrl;
           }
@@ -402,6 +431,23 @@ export async function createOrder(
       } catch (promoErr) {
         console.error('Error incrementing promotion used_count:', promoErr);
       }
+    }
+
+    // Store a short-lived snapshot in an httpOnly cookie so /order-success can render even when anon RLS blocks SELECT on orders
+    try {
+      const cookieStore = await cookies();
+      cookieStore.set(
+        RECENT_ORDER_COOKIE,
+        JSON.stringify({ ...insertedOrder, items: itemsWithOrderId }),
+        {
+          httpOnly: true,
+          sameSite: 'lax',
+          path: '/',
+          maxAge: 3600,
+        }
+      );
+    } catch (cookieErr) {
+      console.error('Failed to set recent order cookie:', cookieErr);
     }
 
     // 9. Notify shop (email + Zalo OA) once order + items are saved (runs after the response, never blocks checkout)
@@ -429,24 +475,34 @@ export async function getOrderDetails(orderNumber: string) {
       .eq('order_number', orderNumber)
       .single();
 
-    if (orderError || !order) {
-      return null;
+    if (!orderError && order) {
+      // Query order items
+      const { data: items, error: itemsError } = await supabase
+        .from('order_items')
+        .select('*')
+        .eq('order_id', order.id);
+
+      if (!itemsError) {
+        return {
+          ...order,
+          items: items || [],
+        };
+      }
     }
 
-    // Query order items
-    const { data: items, error: itemsError } = await supabase
-      .from('order_items')
-      .select('*')
-      .eq('order_id', order.id);
+    // Fallback to the caller's recent order cookie when anon RLS blocks SELECT on orders
+    try {
+      const cookieStore = await cookies();
+      const rawCookie = cookieStore.get(RECENT_ORDER_COOKIE)?.value;
+      if (rawCookie) {
+        const cached = JSON.parse(rawCookie);
+        if (cached && cached.order_number === orderNumber) {
+          return cached;
+        }
+      }
+    } catch {}
 
-    if (itemsError) {
-      return null;
-    }
-
-    return {
-      ...order,
-      items: items || [],
-    };
+    return null;
   } catch (error) {
     console.error('Error fetching order details:', error);
     return null;
