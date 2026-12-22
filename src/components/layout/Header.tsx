@@ -1,12 +1,11 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useTranslations, useLocale } from 'next-intl';
-import { Link, usePathname, useRouter } from '@/i18n/navigation';
-import { ShoppingCart, Menu, X, ChevronDown } from 'lucide-react';
+import { Link, usePathname } from '@/i18n/navigation';
+import { Menu, X, ChevronDown } from 'lucide-react';
 import LanguageSwitcher from './LanguageSwitcher';
-import { useCartStore } from '@/stores/cartStore';
 import SearchBar from '@/components/menu/SearchBar';
 import TopAnnouncementBar from './TopAnnouncementBar';
 import { getLogoAlt } from '@/lib/seo-alt';
@@ -18,39 +17,9 @@ export default function Header() {
   const locale = useLocale();
   const logoAlt = getLogoAlt(locale);
   const pathname = usePathname();
-  const router = useRouter();
   
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  
-  // Zustand cart items
-  const cartItems = useCartStore((state) => state.items);
-  const [isMounted, setIsMounted] = useState(false);
-  const [isBumping, setIsBumping] = useState(false);
-
-  // Prevent hydration mismatches by counting only after mount
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsMounted(true);
-    }, 0);
-    return () => clearTimeout(timer);
-  }, []);
-
-  const cartCount = isMounted
-    ? cartItems.reduce((acc, item) => acc + item.quantity, 0)
-    : 0;
-
-  const prevCountRef = useRef(cartCount);
-
-  // Bounce/bump animation whenever cart count increases
-  useEffect(() => {
-    if (isMounted && cartCount > prevCountRef.current) {
-      setIsBumping(true);
-      const timer = setTimeout(() => setIsBumping(false), 500);
-      return () => clearTimeout(timer);
-    }
-    prevCountRef.current = cartCount;
-  }, [cartCount, isMounted]);
 
   // Handle scroll shadow/border styling
   useEffect(() => {
@@ -195,7 +164,7 @@ export default function Header() {
           })}
         </nav>
 
-        {/* 3. Right Side Group: Search Bar -> Language Switcher -> Cart Icon */}
+        {/* 3. Right Side Group: Search Bar -> Language Switcher */}
         <div className="hidden md:flex items-center gap-3">
           {/* Search Bar (Pill shape, live autocomplete suggestions, quick clear) */}
           <SearchBar
@@ -206,46 +175,10 @@ export default function Header() {
 
           {/* Language Switcher (Globe + VI/EN) */}
           <LanguageSwitcher />
-
-          {/* Cart Icon (Far right) */}
-          <Link
-            href="/cart"
-            aria-label={t('cart')}
-            className={`relative p-2 text-[#111111] hover:text-[#E53935] hover:bg-[#F8F9FA] rounded-full transition-all duration-300 ${
-              isBumping ? 'scale-115 text-[#E53935]' : ''
-            }`}
-          >
-            <ShoppingCart className={`w-5 h-5 transition-transform duration-300 ${isBumping ? 'rotate-12' : ''}`} />
-            {cartCount > 0 && (
-              <span className={`absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 bg-[#E53935] text-white font-black text-[9px] rounded-full flex items-center justify-center shadow-xs transition-transform duration-300 ${
-                isBumping ? 'scale-125 ring-2 ring-[#E53935]/40' : ''
-              }`}>
-                {cartCount > 99 ? '99+' : cartCount}
-              </span>
-            )}
-          </Link>
         </div>
 
-        {/* Mobile Controls (Cart & Hamburger Menu) */}
+        {/* Mobile Controls (Hamburger Menu) */}
         <div className="flex md:hidden items-center gap-2">
-          {/* Cart icon on mobile */}
-          <Link
-            href="/cart"
-            aria-label={t('cart')}
-            className={`relative p-2 text-[#111111] hover:text-[#E53935] hover:bg-[#F8F9FA] rounded-full transition-all duration-300 ${
-              isBumping ? 'scale-115 text-[#E53935]' : ''
-            }`}
-          >
-            <ShoppingCart className={`w-5 h-5 transition-transform duration-300 ${isBumping ? 'rotate-12' : ''}`} />
-            {cartCount > 0 && (
-              <span className={`absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 bg-[#E53935] text-white font-black text-[9px] rounded-full flex items-center justify-center shadow-xs transition-transform duration-300 ${
-                isBumping ? 'scale-125 ring-2 ring-[#E53935]/40' : ''
-              }`}>
-                {cartCount > 99 ? '99+' : cartCount}
-              </span>
-            )}
-          </Link>
-
           {/* Mobile Hamburger toggle */}
           <button
             onClick={() => setIsOpen(!isOpen)}

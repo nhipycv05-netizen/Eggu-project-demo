@@ -5,12 +5,11 @@
     "language": "Ngôn ngữ",
     "vietnamese": "Tiếng Việt",
     "english": "English",
-    "orderNow": "Đặt Hàng Ngay",
+    "orderNow": "Liên hệ Zalo",
     "exploreMenu": "Khám Phá Thực Đơn",
     "currency": "VND"
   },
   "announcement": {
-    "orderConfirmation": "Đơn hàng thành công khi nhân viên liên hệ báo phí ship và xác nhận",
     "delivery": "Giao bánh tận nơi nội thành Hà Nội",
     "deliveryShort": "Giao bánh nội thành HN",
     "hotline": "Hotline"
@@ -24,7 +23,6 @@
     "faq": "Hỏi đáp",
     "news": "Tin tức",
     "contact": "Liên hệ",
-    "cart": "Giỏ hàng",
     "searchPlaceholder": "Thanh tìm kiếm bánh",
     "noResultsFound": "Không tìm thấy món phù hợp",
     "allCategories": "Tất cả",
@@ -45,14 +43,19 @@
     "title": "THỰC ĐƠN",
     "subtitle": "Bánh mì brioche nướng bơ Pháp thơm nức mũi, trứng cuộn mềm mượt tan chảy cùng đồ uống tươi mát khởi đầu ngày mới.",
     "all": "Tất Cả",
-    "customize": "ĐẶT HÀNG",
-    "addToCart": "Thêm Vào Giỏ",
-    "orderNow": "ĐẶT HÀNG NGAY",
+    "customize": "Liên hệ Zalo",
+    "orderViaZalo": "Liên hệ Zalo",
+    "orderNow": "Liên hệ Zalo",
     "newBadge": "MỚI",
     "bestSellerBadge": "Bán Chạy",
     "soldOutBadge": "HẾT MÓN",
     "soldOutBtn": "HẾT HÀNG",
-    "emptyState": "Không tìm thấy món ăn nào trong danh mục này."
+    "emptyState": "Không tìm thấy món ăn nào trong danh mục này.",
+    "orderGuideLabel": "Cách đặt hàng:",
+    "orderGuidePrefix": "Chọn món bạn thích → bấm",
+    "orderGuideZalo": "Liên hệ Zalo",
+    "orderGuideMiddle": "→ gửi theo cú pháp:",
+    "orderGuideFormat": "Tên món – Số lượng – Địa chỉ nhận."
   },
   "product": {
     "ingredients": "Thành Phần",
@@ -63,16 +66,9 @@
     "notePlaceholder": "Ví dụ: Không hành, sốt ngọt để riêng...",
     "drinkNotePlaceholder": "Ví dụ: Giảm ngọt (50% đường), ít đá, uống nóng...",
     "quantity": "Số Lượng",
-    "addedToCart": "Đã thêm vào giỏ hàng!",
-    "added": "ĐÃ THÊM",
-    "orderNow": "ĐẶT HÀNG NGAY",
+    "orderViaZalo": "Liên hệ Zalo",
+    "orderNow": "Liên hệ Zalo",
     "totalPrice": "Tổng Giá Tiền"
-  },
-  "cartToast": {
-    "title": "Đã thêm vào giỏ hàng!",
-    "addedItem": "Đã thêm {name} vào giỏ hàng!",
-    "viewCart": "Xem giỏ hàng",
-    "success": "Thành công"
   },
   "about": {
     "title": "VỀ CHÚNG TÔI",
@@ -108,7 +104,7 @@
     "emptyNews": "Chưa có bài viết nào được xuất bản.",
     "copyCode": "Sao chép mã",
     "copied": "Đã sao chép!",
-    "useNow": "Dùng ngay"
+    "useNow": "Liên hệ Zalo"
   },
   "contact": {
     "title": "LIÊN HỆ",
@@ -126,81 +122,6 @@
     "messagePlaceholder": "Nhập nội dung bạn muốn gửi cho EGGU...",
     "success": "Tin nhắn của bạn đã được gửi thành công! Chúng tôi sẽ phản hồi lại sớm nhất có thể.",
     "error": "Có lỗi xảy ra khi gửi tin nhắn. Vui lòng kiểm tra lại thông tin và thử lại."
-  },
-  "cart": {
-    "title": "Giỏ Hàng Của Bạn",
-    "summary": "Tóm Tắt Đơn Hàng",
-    "empty": "Giỏ hàng của bạn đang trống.",
-    "subtotal": "Tạm tính",
-    "deliveryFee": "Phí vận chuyển",
-    "total": "Tổng thanh toán",
-    "checkout": "Tiến Hành Thanh Toán",
-    "continue": "Tiếp Tục Mua Sắm",
-    "remove": "Xóa",
-    "note": "Ghi chú",
-    "fulfillmentModal": {
-      "title": "Chọn hình thức nhận hàng",
-      "subtitle": "Vui lòng chọn phương thức nhận món bạn mong muốn:",
-      "deliveryTitle": "Giao hàng tận nơi (Delivery)",
-      "deliveryDesc": "Giao món tận nơi đến địa chỉ của bạn",
-      "deliveryBadge": "Giao tận nơi",
-      "pickupTitle": "Lấy tại quán (Takeaway / Pickup)",
-      "pickupDesc": "Lấy trực tiếp tại cửa hàng (54 Nguyễn Hữu Huân, Hoàn Kiếm)",
-      "pickupBadge": "Lấy tại quán",
-      "close": "Đóng"
-    }
-  },
-  "checkout": {
-    "title": "Thông Tin Giao Hàng",
-    "titlePickup": "Thông Tin Nhận Món Tại Quán",
-    "reviewItems": "Đơn Hàng Của Bạn",
-    "subtotal": "Tạm tính",
-    "total": "Tổng thanh toán",
-    "subtitle": "Vui lòng nhập đầy đủ địa chỉ giao nhận. Chúng tôi sẽ liên hệ lại với bạn để xác nhận đơn hàng và báo phí ship.",
-    "subtitlePickup": "Vui lòng nhập thông tin người nhận. Thanh toán trực tiếp khi nhận món tại tiệm.",
-    "fulfillmentMethod": "Hình thức nhận hàng",
-    "deliveryOption": "Giao hàng tận nơi (Delivery)",
-    "pickupOption": "Lấy tại quán (Takeaway / Pickup)",
-    "pickupAddressTitle": "Địa điểm nhận món tại tiệm",
-    "pickupAddress": "Nhận tại: EGGU - 54 Nguyễn Hữu Huân, Hoàn Kiếm, Hà Nội",
-    "pickupAddressNote": "Tiệm sẽ chuẩn bị sẵn sàng món nóng hổi chờ bạn ghé nhận nhé!",
-    "fullName": "Họ và Tên người nhận",
-    "phone": "Số Điện Thoại liên hệ",
-    "email": "Địa Chỉ Email (Không bắt buộc)",
-    "address": "Địa Chỉ Giao Hàng chi tiết",
-    "note": "Ghi chú giao hàng / Lời nhắn cho tài xế",
-    "pickupNote": "GHI CHÚ CHO TIỆM (TÙY CHỌN)",
-    "deliveryNotePlaceholder": "Ví dụ: Giao lên tầng 3, gọi trước khi đến 5 phút...",
-    "pickupNotePlaceholder": "Ví dụ: Cần nhiều ớt, sốt ngọt để riêng...",
-    "placeOrder": "Đặt Hàng Ngay",
-    "processing": "Đang xử lý đơn hàng...",
-    "vouchersTitle": "Mã Giảm Giá Khả Dụng",
-    "vouchersEmpty": "Không có mã giảm giá nào khả dụng",
-    "apply": "Áp dụng",
-    "applied": "Đang áp dụng",
-    "deselect": "Bỏ chọn",
-    "minOrderShort": "Đơn từ",
-    "noMinOrderShort": "Mọi đơn hàng",
-    "needMore": "Mua thêm {amount} để dùng mã này",
-    "discount": "Giảm giá",
-    "removePromo": "Gỡ mã",
-    "emptyCart": "Giỏ hàng đang trống",
-    "emptyCartDesc": "Hãy thêm món vào giỏ trước khi thanh toán nhé.",
-    "errors": {
-      "nameRequired": "Vui lòng nhập họ và tên",
-      "phoneRequired": "Vui lòng nhập số điện thoại",
-      "phoneInvalid": "Số điện thoại không hợp lệ",
-      "emailInvalid": "Email không đúng định dạng",
-      "addressRequired": "Vui lòng nhập địa chỉ giao hàng chi tiết",
-      "cartEmpty": "Không thể thanh toán với giỏ hàng trống"
-    },
-    "confirmPhoneModal": {
-      "title": "Xác nhận số điện thoại nhận hàng",
-      "message": "Vui lòng kiểm tra lại số điện thoại để tiệm có thể liên hệ với bạn:",
-      "methodLabel": "Hình thức nhận",
-      "change": "Kiểm tra lại",
-      "confirm": "Xác nhận đặt hàng"
-    }
   },
   "success": {
     "title": "Đặt Hàng Thành Công!",
@@ -224,7 +145,7 @@
     "noMinOrder": "Không yêu cầu",
     "validUntil": "Hạn sử dụng",
     "validFrom": "Áp dụng từ",
-    "orderNow": "Dùng Mã Ngay",
+    "orderNow": "Liên hệ Zalo",
     "activeStatus": "Đang diễn ra",
     "emptyState": "Hiện chưa có mã khuyến mãi nào, bạn quay lại sau nhé!",
     "emptyStateSub": "Hãy theo dõi website hoặc quay lại sau để không bỏ lỡ các ưu đãi hấp dẫn từ EGGU."

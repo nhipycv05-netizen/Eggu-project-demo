@@ -10,8 +10,8 @@ const MOCK_FAQS = [
     category: 'Ordering',
     question_vi: 'Làm thế nào để tôi đặt hàng trực tuyến?',
     question_en: 'How do I place an order online?',
-    answer_vi: 'Bạn có thể truy cập trang "Thực Đơn", chọn bánh mì và đồ uống ưa thích, tùy chỉnh topping nếu muốn, sau đó click nút "Thanh toán". Nhập thông tin liên hệ và địa chỉ giao hàng để đặt hàng. Đơn hàng sẽ được thanh toán bằng hình thức COD (giao hàng nhận tiền) vô cùng tiện lợi mà không bắt buộc đăng ký tài khoản.',
-    answer_en: 'Simply browse our "Menu" page, choose your desired sandwich or beverage, customize options (e.g. extra bacon, cheese, or eggs), and click checkout. Fill in your delivery details to complete the order. Payment is processed using COD (Cash on Delivery) without requiring any login/registration.',
+    answer_vi: 'Bạn có thể truy cập trang "Thực Đơn", xem các món bánh mì và đồ uống ưa thích, sau đó nhấn nút "Liên hệ Zalo" để nhắn tin trực tiếp với cửa hàng. Nhân viên EGGU sẽ tư vấn topping, báo phí ship và xác nhận đơn nhanh chóng mà không cần đăng ký tài khoản.',
+    answer_en: 'Simply browse our "Menu" page, pick your desired sandwich or beverage, and click the "Contact via Zalo" button to message our store directly. Our staff will help customize toppings, quote delivery fees, and confirm your order quickly without requiring any account.',
   },
   {
     id: 'faq-2',

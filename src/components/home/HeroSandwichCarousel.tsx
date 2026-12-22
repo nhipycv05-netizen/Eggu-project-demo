@@ -3,9 +3,10 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { Link } from '@/i18n/navigation';
-import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { getProductAltFromItem } from '@/lib/seo-alt';
+import { CONTACT_CONFIG } from '@/constants/contact';
+import ZaloIcon from '@/components/ui/ZaloIcon';
 
 export interface SandwichItem {
   id: string;
@@ -67,7 +68,7 @@ export default function HeroSandwichCarousel({ locale }: HeroSandwichCarouselPro
     description: isVi
       ? 'Vỏ bánh nướng bơ tỏi vàng rụm ôm trọn lớp trứng thanh trùng mềm xốp và nước sốt độc quyền chuẩn vị Hàn Quốc làm mới mỗi ngày.'
       : 'Crispy garlic butter brioche filled with fluffy pasteurized eggs and signature Korean sauce freshly made daily.',
-    learnMore: isVi ? 'ĐẶT MÓN NGAY' : 'ORDER NOW',
+    learnMore: isVi ? 'Liên hệ Zalo' : 'Contact via Zalo',
   };
 
   // Move to next item with infinite loop
@@ -232,15 +233,17 @@ export default function HeroSandwichCarousel({ locale }: HeroSandwichCarouselPro
                 </p>
               </div>
 
-              {/* Single CTA Button: KHÁM PHÁ BÁNH */}
+              {/* Single CTA Button: LIÊN HỆ ZALO */}
               <div className="pt-2">
-                <Link
-                  href="/menu"
-                  className="group inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-[#FFC107] text-[#111111] font-black text-sm uppercase tracking-wider hover:bg-[#FFB300] hover:shadow-lg hover:shadow-[#FFC107]/25 transition-all duration-300 active:scale-95"
+                <a
+                  href={CONTACT_CONFIG.zaloUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-[#0068FF] text-white font-black text-sm uppercase tracking-wider hover:bg-[#0055d4] hover:shadow-lg hover:shadow-[#0068FF]/25 transition-all duration-300 active:scale-95"
                 >
+                  <ZaloIcon className="w-5 h-5 shrink-0" />
                   <span>{staticContent.learnMore}</span>
-                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-                </Link>
+                </a>
               </div>
 
             </div>

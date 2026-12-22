@@ -5,12 +5,11 @@
     "language": "Language",
     "vietnamese": "Tiếng Việt",
     "english": "English",
-    "orderNow": "Order Now",
+    "orderNow": "Contact via Zalo",
     "exploreMenu": "Explore Menu",
     "currency": "VND"
   },
   "announcement": {
-    "orderConfirmation": "Orders are confirmed once staff calls with the shipping fee.",
     "delivery": "Delivery within central Hanoi",
     "deliveryShort": "Central Hanoi Delivery",
     "hotline": "Hotline"
@@ -24,7 +23,6 @@
     "faq": "FAQ",
     "news": "News",
     "contact": "Contact",
-    "cart": "Cart",
     "searchPlaceholder": "Search egg sandwiches...",
     "noResultsFound": "No matching items found",
     "allCategories": "All",
@@ -45,14 +43,19 @@
     "title": "OUR MENU",
     "subtitle": "Handcrafted egg sandwiches, premium toasts, and beverages.",
     "all": "All",
-    "customize": "ORDER NOW",
-    "addToCart": "Add to Cart",
-    "orderNow": "Order Now",
+    "customize": "Contact via Zalo",
+    "orderViaZalo": "Contact via Zalo",
+    "orderNow": "Contact via Zalo",
     "newBadge": "NEW",
     "bestSellerBadge": "Best Seller",
     "soldOutBadge": "SOLD OUT",
     "soldOutBtn": "SOLD OUT",
-    "emptyState": "No items found in this category."
+    "emptyState": "No items found in this category.",
+    "orderGuideLabel": "How to order:",
+    "orderGuidePrefix": "Choose your favorite item → click",
+    "orderGuideZalo": "Contact via Zalo",
+    "orderGuideMiddle": "→ send:",
+    "orderGuideFormat": "Item name – Quantity – Delivery address."
   },
   "product": {
     "ingredients": "Ingredients",
@@ -63,16 +66,9 @@
     "notePlaceholder": "e.g. No onion, extra sauce on the side...",
     "drinkNotePlaceholder": "e.g. Less sweet (50% sugar), less ice, hot...",
     "quantity": "Quantity",
-    "addedToCart": "Added to Cart!",
-    "added": "ADDED",
-    "orderNow": "Order Now",
+    "orderViaZalo": "Contact via Zalo",
+    "orderNow": "Contact via Zalo",
     "totalPrice": "Total Price"
-  },
-  "cartToast": {
-    "title": "Added to Cart!",
-    "addedItem": "Added {name} to cart!",
-    "viewCart": "View Cart",
-    "success": "Success"
   },
   "about": {
     "title": "ABOUT US",
@@ -108,7 +104,7 @@
     "emptyNews": "No published articles found.",
     "copyCode": "Copy code",
     "copied": "Copied!",
-    "useNow": "Order Now"
+    "useNow": "Contact via Zalo"
   },
   "contact": {
     "title": "CONTACT US",
@@ -126,81 +122,6 @@
     "messagePlaceholder": "Write your message to EGGU team...",
     "success": "Your message was sent successfully! We will get back to you shortly.",
     "error": "Failed to send message. Please check your information and try again."
-  },
-  "cart": {
-    "title": "Your Shopping Cart",
-    "summary": "Order Summary",
-    "empty": "Your cart is empty.",
-    "subtotal": "Subtotal",
-    "deliveryFee": "Delivery Fee",
-    "total": "Total Amount",
-    "checkout": "Proceed to Checkout",
-    "continue": "Continue Shopping",
-    "remove": "Remove",
-    "note": "Instructions",
-    "fulfillmentModal": {
-      "title": "Choose Receiving Method",
-      "subtitle": "Please choose how you would like to receive your EGGU order:",
-      "deliveryTitle": "Doorstep Delivery (Delivery)",
-      "deliveryDesc": "Deliver directly to your specified address",
-      "deliveryBadge": "Delivery",
-      "pickupTitle": "Store Pickup (Takeaway / Pickup)",
-      "pickupDesc": "Pick up directly at our store (54 Nguyen Huu Huan, Hoan Kiem)",
-      "pickupBadge": "Pickup",
-      "close": "Close"
-    }
-  },
-  "checkout": {
-    "title": "Delivery Information",
-    "titlePickup": "Store Pickup Information",
-    "reviewItems": "Review Items",
-    "subtotal": "Subtotal",
-    "total": "Total Amount",
-    "subtitle": "Provide your delivery information below. We will contact you to confirm the order and quote the shipping fee.",
-    "subtitlePickup": "Provide your contact information below. Payment directly upon pickup at store.",
-    "fulfillmentMethod": "Fulfillment Method",
-    "deliveryOption": "Doorstep Delivery (Delivery)",
-    "pickupOption": "Store Pickup (Takeaway / Pickup)",
-    "pickupAddressTitle": "Store Pickup Location",
-    "pickupAddress": "Nhận tại: EGGU - 54 Nguyễn Hữu Huân, Hoàn Kiếm, Hà Nội",
-    "pickupAddressNote": "We will have your freshly made sandwich ready for you!",
-    "fullName": "Recipient's Full Name",
-    "phone": "Contact Phone Number",
-    "email": "Email Address (Optional)",
-    "address": "Detailed Delivery Address",
-    "note": "Delivery Note / Instructions for Driver",
-    "pickupNote": "NOTE FOR STORE (OPTIONAL)",
-    "deliveryNotePlaceholder": "e.g., Deliver to 3rd floor, call 5 mins ahead...",
-    "pickupNotePlaceholder": "e.g., Extra chili, sauce on the side...",
-    "placeOrder": "Place Order",
-    "processing": "Processing Order...",
-    "vouchersTitle": "Available Coupons",
-    "vouchersEmpty": "No coupons available",
-    "apply": "Apply",
-    "applied": "Applied",
-    "deselect": "Remove",
-    "minOrderShort": "Orders from",
-    "noMinOrderShort": "All orders",
-    "needMore": "Add {amount} more to unlock this code",
-    "discount": "Discount",
-    "removePromo": "Remove code",
-    "emptyCart": "Your cart is empty",
-    "emptyCartDesc": "Add some items to your cart before checking out.",
-    "errors": {
-      "nameRequired": "Full name is required",
-      "phoneRequired": "Phone number is required",
-      "phoneInvalid": "Invalid phone number format",
-      "emailInvalid": "Invalid email address format",
-      "addressRequired": "Delivery address is required",
-      "cartEmpty": "Cannot submit an empty cart"
-    },
-    "confirmPhoneModal": {
-      "title": "Confirm Contact Phone Number",
-      "message": "Please double-check your phone number so we can contact you:",
-      "methodLabel": "Fulfillment",
-      "change": "Edit / Change",
-      "confirm": "Confirm & Place Order"
-    }
   },
   "success": {
     "title": "Order Confirmed!",
@@ -224,7 +145,7 @@
     "noMinOrder": "No minimum",
     "validUntil": "Expires on",
     "validFrom": "Valid from",
-    "orderNow": "Order With Code",
+    "orderNow": "Contact via Zalo",
     "activeStatus": "Active Now",
     "emptyState": "Hiện chưa có mã khuyến mãi nào, bạn quay lại sau nhé!",
     "emptyStateSub": "Please check back later or follow our social channels for upcoming voucher deals."
