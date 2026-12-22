@@ -1,6 +1,7 @@
 import { Link } from '@/i18n/navigation';
 import SafeImage from '@/components/ui/SafeImage';
-import { Plus } from 'lucide-react';
+import ZaloIcon from '@/components/ui/ZaloIcon';
+import { CONTACT_CONFIG } from '@/constants/contact';
 import { formatPrice } from '@/lib/utils';
 import { getProductAltFromItem } from '@/lib/seo-alt';
 
@@ -45,7 +46,7 @@ export default function ProductCard({
 
   const actionText = isSoldOut
     ? soldOutBtnLabel || (isVi ? 'HẾT HÀNG' : 'SOLD OUT')
-    : buttonLabel || (isVi ? 'ĐẶT HÀNG' : 'ORDER NOW');
+    : buttonLabel || (isVi ? 'Liên hệ Zalo' : 'Contact via Zalo');
 
   const soldOutBadge = soldOutBadgeLabel || (isVi ? 'HẾT MÓN' : 'SOLD OUT');
   const newBadge = newBadgeLabel || (isVi ? 'MỚI' : 'NEW');
@@ -111,7 +112,7 @@ export default function ProductCard({
           )}
         </div>
 
-        <div className="flex items-center justify-between pt-3 border-t border-[#E5E7EB] gap-2">
+        <div className="flex flex-col gap-2 pt-3 border-t border-[#E5E7EB]">
           <span className="text-sm md:text-base font-extrabold text-[#e0352b] shrink-0">
             {formatPrice(product.price)} {currencyLabel}
           </span>
@@ -120,21 +121,20 @@ export default function ProductCard({
               type="button"
               disabled
               aria-disabled="true"
-              aria-label={actionText}
-              title={actionText}
-              className="w-7 h-7 md:w-8 md:h-8 rounded-full flex items-center justify-center bg-gray-200 text-gray-400 cursor-not-allowed shrink-0 select-none shadow-none"
+              className="w-full py-1.5 px-2.5 rounded-full flex items-center justify-center bg-gray-200 text-gray-400 text-[11px] font-bold uppercase tracking-wider cursor-not-allowed select-none shadow-none"
             >
-              <Plus className="w-4 h-4 md:w-4.5 md:h-4.5 stroke-[2.5px]" aria-hidden="true" />
+              {actionText}
             </button>
           ) : (
-            <Link
-              href={`/menu/${product.slug}`}
-              aria-label={actionText}
-              title={actionText}
-              className="w-7 h-7 md:w-8 md:h-8 rounded-full flex items-center justify-center bg-[#e0352b] hover:bg-red-700 text-white shadow-xs transition-colors shrink-0"
+            <a
+              href={CONTACT_CONFIG.zaloUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-1.5 px-2.5 rounded-full flex items-center justify-center gap-1.5 bg-[#0068FF] hover:bg-[#0055d4] text-white text-[11px] font-bold shadow-xs transition-colors"
             >
-              <Plus className="w-4 h-4 md:w-4.5 md:h-4.5 stroke-[2.5px]" aria-hidden="true" />
-            </Link>
+              <ZaloIcon className="w-3.5 h-3.5 shrink-0" />
+              <span className="truncate">{actionText}</span>
+            </a>
           )}
         </div>
       </div>

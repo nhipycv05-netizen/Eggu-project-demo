@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import ProductCard from '@/components/menu/ProductCard';
 import CategoryHorizontalSection from '@/components/menu/CategoryHorizontalSection';
+import ZaloIcon from '@/components/ui/ZaloIcon';
 import { Link } from '@/i18n/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { SITE_URL, getCanonicalUrl, getAlternateLanguages } from '@/lib/seo';
@@ -200,6 +201,23 @@ export default async function MenuPage({ params, searchParams }: MenuPageProps) 
               </Link>
             );
           })}
+        </div>
+
+        {/* Order Guide Banner */}
+        <div
+          role="note"
+          className="flex items-start sm:items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#0068FF]/8 border border-[#0068FF]/20 text-xs sm:text-sm text-[#1E3A8A] shadow-xs"
+        >
+          <span className="w-6 h-6 rounded-full bg-[#0068FF] flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+            <ZaloIcon className="w-3.5 h-3.5" />
+          </span>
+          <p className="leading-relaxed font-medium">
+            <strong className="font-bold text-[#0055d4]">{tm('orderGuideLabel')}</strong>{' '}
+            {tm('orderGuidePrefix')}{' '}
+            <strong className="font-bold text-[#0068FF]">{tm('orderGuideZalo')}</strong>{' '}
+            {tm('orderGuideMiddle')}{' '}
+            <strong className="font-bold text-[#111111]">{tm('orderGuideFormat')}</strong>
+          </p>
         </div>
 
         {/* Product Display: Horizontal Scroll when "All" tab is selected, Grid when specific category is filtered */}

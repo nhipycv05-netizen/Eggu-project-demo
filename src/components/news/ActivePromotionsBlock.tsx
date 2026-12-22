@@ -6,6 +6,8 @@ import { useRouter } from '@/i18n/navigation';
 import { Ticket, Copy, Check, ArrowRight, Sparkles, Tag, Clock } from 'lucide-react';
 import { Promotion } from '@/types/promotion';
 import { formatPrice } from '@/lib/utils';
+import { CONTACT_CONFIG } from '@/constants/contact';
+import ZaloIcon from '@/components/ui/ZaloIcon';
 
 interface ActivePromotionsBlockProps {
   promotions: Promotion[];
@@ -42,11 +44,6 @@ export default function ActivePromotionsBlock({
     } catch (err) {
       console.error('Failed to copy promo code:', err);
     }
-  };
-
-  const handleUseNow = (code: string) => {
-    handleCopyCode(code);
-    router.push('/menu');
   };
 
   return (
@@ -175,13 +172,16 @@ export default function ActivePromotionsBlock({
                   </button>
                 </div>
 
-                <button
-                  onClick={() => handleUseNow(promo.code)}
-                  className="w-full py-2 bg-[#1E1B18] hover:bg-[#E53935] text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-colors duration-200 flex items-center justify-center gap-1.5"
+                <a
+                  href={CONTACT_CONFIG.zaloUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => handleCopyCode(promo.code)}
+                  className="w-full py-2 bg-[#0068FF] hover:bg-[#0055d4] text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-colors duration-200 flex items-center justify-center gap-1.5"
                 >
+                  <ZaloIcon className="w-4 h-4 shrink-0" />
                   <span>{t('useNow')}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                </a>
               </div>
             </div>
           );
